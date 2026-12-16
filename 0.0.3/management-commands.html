@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Django Built-in Error Emails" href="error-emails.html"><link rel="prev" title="SES Sending Stats" href="stats.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Full List of Settings" href="settings.html"><link rel="prev" title="SES Sending Stats" href="stats.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Django SES Management Commands - django-ses 4.11.0</title>
@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a></li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -338,19 +352,8 @@ command a short time after midnight (UTC) daily.</p>
 </section>
 <section id="managing-the-blacklist">
 <h2>Managing the blacklist<a class="headerlink" href="#managing-the-blacklist" title="Link to this heading">¶</a></h2>
-<p>To manage the blacklist (add, remote, list), run:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage</span><span class="o">.</span><span class="n">py</span> <span class="n">blacklist</span>
-</pre></div>
-</div>
-<p>Each blacklisted email has a <code class="docutils literal notranslate"><span class="pre">reason</span></code> field that says why it was added. For a
-bounce or a complaint, it holds the details SES sent. When adding an email by
-hand, pass the reason with <code class="docutils literal notranslate"><span class="pre">--reason</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">manage</span><span class="o">.</span><span class="n">py</span> <span class="n">blacklist</span> <span class="o">--</span><span class="n">add</span> <span class="n">foo</span><span class="nd">@example</span><span class="o">.</span><span class="n">com</span> <span class="o">--</span><span class="n">reason</span> <span class="s2">"Asked to stop receiving emails"</span>
-</pre></div>
-</div>
-<p>An email that is already blacklisted keeps its reason. If its reason is blank
-(such as an email blacklisted before the <code class="docutils literal notranslate"><span class="pre">reason</span></code> field existed), the next
-bounce, complaint or <code class="docutils literal notranslate"><span class="pre">--add</span> <span class="pre">--reason</span></code> stores one.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">blacklist</span></code> command adds, removes, lists and searches blacklisted
+addresses. See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </section>
 </section>
 
@@ -359,12 +362,12 @@ bounce, complaint or <code class="docutils literal notranslate"><span class="pre
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="error-emails.html">
+          <a class="next-page" href="settings.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Django Built-in Error Emails</div>
+                <div class="title">Full List of Settings</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>

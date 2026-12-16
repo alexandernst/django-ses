@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Monitoring email status using Amazon Simple Notification Service (Amazon SNS)" href="events.html"><link rel="prev" title="Django-SES" href="index.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="SES Event Monitoring with Configuration Sets" href="configuration-sets.html"><link rel="prev" title="Overview" href="overview.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Getting going - django-ses 4.11.0</title>
+        <title>Installation - django-ses 4.11.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul class="current">
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Getting going</a></li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="management-commands.html">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -303,8 +317,8 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="getting-going">
-<h1>Getting going<a class="headerlink" href="#getting-going" title="Link to this heading">¶</a></h1>
+          <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
 <p>Assuming you’ve got <a class="reference external" href="http://djangoproject.com">Django</a> installed, you’ll just need to install django-ses:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">django</span><span class="o">-</span><span class="n">ses</span>
 </pre></div>
@@ -319,19 +333,10 @@
 <span class="c1"># These are optional if you are using AWS IAM Roles https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html</span>
 <span class="n">AWS_ACCESS_KEY_ID</span> <span class="o">=</span> <span class="s1">'YOUR-ACCESS-KEY-ID'</span>
 <span class="n">AWS_SECRET_ACCESS_KEY</span> <span class="o">=</span> <span class="s1">'YOUR-SECRET-ACCESS-KEY'</span>
-<span class="c1"># https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-files.html</span>
-<span class="n">AWS_SESSION_PROFILE</span> <span class="o">=</span> <span class="s1">'YOUR-PROFILE-NAME'</span>
 <span class="c1"># Additionally, if you are not using the default AWS region of us-east-1,</span>
 <span class="c1"># you need to specify a region, like so:</span>
 <span class="n">AWS_SES_REGION_NAME</span> <span class="o">=</span> <span class="s1">'us-west-2'</span>
 <span class="n">AWS_SES_REGION_ENDPOINT</span> <span class="o">=</span> <span class="s1">'email.us-west-2.amazonaws.com'</span>
-
-<span class="c1"># If you want to use the SESv2 client</span>
-<span class="n">USE_SES_V2</span> <span class="o">=</span> <span class="kc">True</span>
-
-<span class="c1"># If you want to use SES Global Endpoint (Multi-Region Endpoint) for high availability</span>
-<span class="n">AWS_SES_GLOBAL_ENDPOINT_ID</span> <span class="o">=</span> <span class="s1">'abcdef12.g3h'</span>  <span class="c1"># Your global endpoint ID</span>
-<span class="n">USE_SES_V2</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># Required for global endpoints</span>
 </pre></div>
 </div>
 <p>Alternatively, instead of <code class="docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code>, you
@@ -342,6 +347,10 @@ you would to upload files via S3:</p>
 <span class="n">AWS_SES_SECRET_ACCESS_KEY</span> <span class="o">=</span> <span class="s1">'YOUR-SECRET-ACCESS-KEY'</span>
 </pre></div>
 </div>
+<p>To take the credentials from a profile in your AWS config files instead, set
+<code class="docutils literal notranslate"><span class="pre">AWS_SESSION_PROFILE</span></code> to its name (see <a class="reference internal" href="settings.html"><span class="doc">Full List of Settings</span></a>).</p>
+<p>To use the SES v2 API, set <code class="docutils literal notranslate"><span class="pre">USE_SES_V2</span> <span class="pre">=</span> <span class="pre">True</span></code>. Some features need it, such
+as <a class="reference internal" href="tenants.html"><span class="doc">SES Tenant Management</span></a> and <a class="reference internal" href="global-endpoint.html"><span class="doc">SES Global Endpoint (Multi-Region Endpoint)</span></a>.</p>
 <p>Now, when you use <code class="docutils literal notranslate"><span class="pre">django.core.mail.send_mail</span></code>, Simple Email Service will
 send the messages by default.</p>
 <p>On Django 6.1+ you can instead use the <code class="docutils literal notranslate"><span class="pre">MAILERS</span></code> setting, which replaces
@@ -376,6 +385,24 @@ be sure to stay clear of the limit). This is controlled by the following setting
 </div>
 <p>To turn off automatic throttling, set this to None.</p>
 <p>Check out the <code class="docutils literal notranslate"><span class="pre">example</span></code> directory for more information.</p>
+<section id="knowing-when-an-email-was-sent">
+<h2>Knowing when an email was sent<a class="headerlink" href="#knowing-when-an-email-was-sent" title="Link to this heading">¶</a></h2>
+<p>django-ses sends the <code class="docutils literal notranslate"><span class="pre">message_sent</span></code> signal for each message that SES
+accepts. Use it to know when an email was sent. Keep in mind that the
+<code class="docutils literal notranslate"><span class="pre">extra_headers</span></code> field of the message will contain the <code class="docutils literal notranslate"><span class="pre">message_id</span></code> that AWS
+SES assigned to the email, which means you could use this event to store emails
+and cross-reference them later if/when you receive a bounce/complaint. For
+example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django_ses.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">message_sent</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">receiver</span>
+
+
+<span class="nd">@receiver</span><span class="p">(</span><span class="n">message_sent</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sent_handler</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span>  <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</section>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
 <p>django-ses requires supported version of Django or Python.</p>
@@ -387,23 +414,23 @@ be sure to stay clear of the limit). This is controlled by the following setting
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="events.html">
+          <a class="next-page" href="configuration-sets.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</div>
+                <div class="title">SES Event Monitoring with Configuration Sets</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="index.html">
+          <a class="prev-page" href="overview.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Home</div>
+                <div class="title">Overview</div>
                 
               </div>
             </a>
@@ -437,7 +464,8 @@ be sure to stay clear of the limit). This is controlled by the following setting
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Getting going</a><ul>
+<li><a class="reference internal" href="#">Installation</a><ul>
+<li><a class="reference internal" href="#knowing-when-an-email-was-sent">Knowing when an email was sent</a></li>
 <li><a class="reference internal" href="#requirements">Requirements</a></li>
 </ul>
 </li>

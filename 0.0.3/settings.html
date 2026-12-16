@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Change Log" href="changelog.html"><link rel="prev" title="Proxy" href="proxy.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Change Log" href="changelog.html"><link rel="prev" title="Django SES Management Commands" href="management-commands.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Full List of Settings - django-ses 4.11.0</title>
@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a></li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="management-commands.html">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="current">
@@ -306,13 +320,23 @@
           <section id="full-list-of-settings">
 <h1>Full List of Settings<a class="headerlink" href="#full-list-of-settings" title="Link to this heading">¶</a></h1>
 <dl class="simple">
-<dt><code class="docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></dt><dd><p><em>Required.</em> Your API keys for Amazon SES.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code></dt><dd><p>Optional. Your API keys for Amazon SES. Leave them unset to let boto3 find
+credentials on its own, such as from environment variables or an IAM role
+(<a class="reference external" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html</a>).</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_ACCESS_KEY_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SES_SECRET_ACCESS_KEY</span></code></dt><dd><p><em>Required.</em> Alternative API keys for Amazon SES. This is useful in situations
-where you would like to use separate access keys for different AWS services.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_ACCESS_KEY_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SES_SECRET_ACCESS_KEY</span></code></dt><dd><p>Optional. Alternative API keys for Amazon SES, used instead of
+<code class="docutils literal notranslate"><span class="pre">AWS_ACCESS_KEY_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">AWS_SECRET_ACCESS_KEY</span></code>. This is useful in
+situations where you would like to use separate access keys for different
+AWS services.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_SESSION_TOKEN</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SES_SECRET_ACCESS_KEY</span></code></dt><dd><p>Optional. Use <code class="docutils literal notranslate"><span class="pre">AWS_SES_SESSION_TOKEN</span></code> to provide session token
-when temporary credentials are used. Details:
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SESSION_PROFILE</span></code></dt><dd><p>Optional. The name of a profile in your AWS config files
+(<a class="reference external" href="https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-files.html">https://docs.aws.amazon.com/cli/v1/userguide/cli-configure-files.html</a>).
+When set, the email backend takes its credentials from that profile and
+ignores the access key and session token settings. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_SESSION_TOKEN</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SESSION_TOKEN</span></code></dt><dd><p>Optional. The session token to use when the keys are temporary credentials.
+<code class="docutils literal notranslate"><span class="pre">AWS_SES_SESSION_TOKEN</span></code> is used if set; otherwise <code class="docutils literal notranslate"><span class="pre">AWS_SESSION_TOKEN</span></code>.
+Details:
 <a class="reference external" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html</a>
 <a class="reference external" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html">https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html</a></p>
 </dd>
@@ -321,6 +345,22 @@ required if your SES service is not using us-east-1, as omitting these settings
 implies this region. Details:
 <a class="reference external" href="http://readthedocs.org/docs/boto/en/latest/ref/ses.html#boto.ses.regions">http://readthedocs.org/docs/boto/en/latest/ref/ses.html#boto.ses.regions</a>
 <a class="reference external" href="http://docs.aws.amazon.com/general/latest/gr/rande.html">http://docs.aws.amazon.com/general/latest/gr/rande.html</a></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_DEFAULT_REGION</span></code></dt><dd><p>Optional. The region to use when <code class="docutils literal notranslate"><span class="pre">AWS_SES_REGION_NAME</span></code> isn’t set. Default
+is <code class="docutils literal notranslate"><span class="pre">'us-east-1'</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_REGION_ENDPOINT_URL</span></code></dt><dd><p>Optional. The full URL of the SES endpoint, including the scheme, such as
+<code class="docutils literal notranslate"><span class="pre">'https://email.us-west-2.amazonaws.com'</span></code>. When set,
+<code class="docutils literal notranslate"><span class="pre">AWS_SES_REGION_ENDPOINT</span></code> is ignored. Default is <code class="docutils literal notranslate"><span class="pre">'https://'</span></code> followed by
+<code class="docutils literal notranslate"><span class="pre">AWS_SES_REGION_ENDPOINT</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_AUTO_THROTTLE</span></code></dt><dd><p>Optional. The safety factor applied to your SES sending rate limit (see
+<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>). Set it to <code class="docutils literal notranslate"><span class="pre">None</span></code> to turn off automatic throttling.
+Default is <code class="docutils literal notranslate"><span class="pre">0.5</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_CONFIG</span></code></dt><dd><p>Optional. A <code class="docutils literal notranslate"><span class="pre">botocore.config.Config</span></code> object to pass to the boto3 SES
+client, for example to set retries or timeouts. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>. See
+<a class="reference external" href="https://botocore.amazonaws.com/v1/documentation/api/latest/reference/config.html">https://botocore.amazonaws.com/v1/documentation/api/latest/reference/config.html</a></p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">USE_SES_V2</span></code></dt><dd><p>Optional. If you want to use client v2, you’ll need to add <code class="docutils literal notranslate"><span class="pre">USE_SES_V2=True</span></code>.
 Some settings will need this flag enabled.
@@ -358,6 +398,12 @@ then email messages will be signed with the specified key.   You will also
 need to publish your public key on DNS; the selector is set to <code class="docutils literal notranslate"><span class="pre">ses</span></code> by
 default.  See <a class="reference external" href="http://dkim.org/">http://dkim.org/</a> for further detail.</p>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">DKIM_SELECTOR</span></code></dt><dd><p>Optional. The DKIM selector, the <code class="docutils literal notranslate"><span class="pre">ses</span></code> in <code class="docutils literal notranslate"><span class="pre">ses._domainkey.example.com</span></code>.
+Default is <code class="docutils literal notranslate"><span class="pre">'ses'</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">DKIM_HEADERS</span></code></dt><dd><p>Optional. The headers to sign with DKIM (see <a class="reference internal" href="dkim.html"><span class="doc">DKIM</span></a>). Default is
+<code class="docutils literal notranslate"><span class="pre">['From',</span> <span class="pre">'To',</span> <span class="pre">'Cc',</span> <span class="pre">'Subject']</span></code>.</p>
+</dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_SOURCE_ARN</span></code></dt><dd><p>Instruct Amazon SES to use a domain from another account.
 For more information please refer to <a class="reference external" href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-delegate-sender-tasks-email.html">https://docs.aws.amazon.com/ses/latest/DeveloperGuide/sending-authorization-delegate-sender-tasks-email.html</a></p>
 </dd>
@@ -371,7 +417,13 @@ For more information please refer to <a class="reference external" href="https:/
 you recreated from the message contents with the signature that Amazon SNS sent with the message.
 See <a class="reference external" href="https://docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-message.html">https://docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-message.html</a> for further detail.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">EVENT_CERT_DOMAINS</span></code>, <code class="docutils literal notranslate"><span class="pre">BOUNCE_CERT_DOMAINS</span></code></dt><dd><p>Optional. Default is ‘amazonaws.com’ and ‘amazon.com’.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SNS_EVENT_CERT_TRUSTED_DOMAINS</span></code>, <code class="docutils literal notranslate"><span class="pre">AWS_SNS_BOUNCE_CERT_TRUSTED_DOMAINS</span></code></dt><dd><p>Optional. The list of domains django-ses trusts when it downloads the
+certificate that signs an SNS message (see
+<code class="docutils literal notranslate"><span class="pre">AWS_SES_VERIFY_EVENT_SIGNATURES</span></code>). Subdomains are trusted too: with
+<code class="docutils literal notranslate"><span class="pre">amazonaws.com</span></code>, a certificate from <code class="docutils literal notranslate"><span class="pre">sns.us-east-1.amazonaws.com</span></code> is
+accepted. <code class="docutils literal notranslate"><span class="pre">AWS_SNS_EVENT_CERT_TRUSTED_DOMAINS</span></code> is used if set; otherwise
+<code class="docutils literal notranslate"><span class="pre">AWS_SNS_BOUNCE_CERT_TRUSTED_DOMAINS</span></code>, its older name. Default is
+<code class="docutils literal notranslate"><span class="pre">['amazonaws.com',</span> <span class="pre">'amazon.com']</span></code>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS</span></code></dt><dd><p>Optional, but strongly recommended. Default is an empty list, which accepts
 notifications and subscription confirmations from any SNS topic. A valid
@@ -389,19 +441,19 @@ missing. A <code class="docutils literal notranslate"><span class="pre">Transien
 adds no address, even with a <code class="docutils literal notranslate"><span class="pre">5xx</span></code> status. Note that emails will be stored
 in lowercase. The bounce details SES sent (bounce type and sub-type, status,
 action, diagnostic code, reporting MTA, timestamp and feedback ID) are stored
-in the <code class="docutils literal notranslate"><span class="pre">reason</span></code> field of <code class="docutils literal notranslate"><span class="pre">BlacklistedEmail</span></code>.</p>
+in the <code class="docutils literal notranslate"><span class="pre">reason</span></code> field of <code class="docutils literal notranslate"><span class="pre">BlacklistedEmail</span></code>. See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_ADD_COMPLAINT_TO_BLACKLIST</span></code></dt><dd><p>If set to <code class="docutils literal notranslate"><span class="pre">True</span></code> (default <code class="docutils literal notranslate"><span class="pre">False</span></code>) email addresses that triggered a complaint
 will be added to the blacklist. Note that emails will be stored in lowercase.
 The complaint details SES sent (feedback type, sub-type, user agent,
 timestamp and feedback ID) are stored in the <code class="docutils literal notranslate"><span class="pre">reason</span></code> field of
-<code class="docutils literal notranslate"><span class="pre">BlacklistedEmail</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">BlacklistedEmail</span></code>. See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_USE_BLACKLIST</span></code></dt><dd><p>If set to <code class="docutils literal notranslate"><span class="pre">True</span></code> (default <code class="docutils literal notranslate"><span class="pre">False</span></code>), calls to the <code class="docutils literal notranslate"><span class="pre">send_mail()</span></code> method will
 cause the recipients to be filtered using the blacklist. Any recipient that
 exists in the blacklist will be removed from the email.
 You must add <code class="docutils literal notranslate"><span class="pre">django-ses</span></code> to <code class="docutils literal notranslate"><span class="pre">INSTALLED_APPS</span></code> and run migrations to get
-the database models required for this feature.</p>
+the database models required for this feature. See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_ACCESS_KEY_ID</span></code></dt><dd><p>If you’re inheriting from the <code class="docutils literal notranslate"><span class="pre">S3Handler</span></code>, you should set this so that
 Django-SES can fetch the actual email message. Make sure to attach the right
@@ -409,8 +461,13 @@ permission policies to the IAM.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_SECRET_ACCESS_KEY</span></code></dt><dd><p>Check <code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_ACCESS_KEY_ID</span></code>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_HANDLER</span></code></dt><dd><p>If you want to receive emails with Django-SES, set this to the path where your
-handler is (e.g., <code class="docutils literal notranslate"><span class="pre">my_app.service.MyReceiver</span></code>).</p>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_SESSION_TOKEN</span></code></dt><dd><p>Optional. The session token to use with <code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_ACCESS_KEY_ID</span></code>
+and <code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_SECRET_ACCESS_KEY</span></code> when they are temporary
+credentials.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">AWS_SES_INBOUND_HANDLER</span></code></dt><dd><p>Required to receive emails. Set this to the path where your handler is
+(e.g., <code class="docutils literal notranslate"><span class="pre">my_app.service.MyReceiver</span></code>); see <a class="reference internal" href="receiving.html"><span class="doc">Receiving emails</span></a>. Without it,
+received emails are ignored.</p>
 </dd>
 </dl>
 </section>
@@ -429,14 +486,14 @@ handler is (e.g., <code class="docutils literal notranslate"><span class="pre">m
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="proxy.html">
+          <a class="prev-page" href="management-commands.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Proxy</div>
+                <div class="title">Django SES Management Commands</div>
                 
               </div>
             </a>

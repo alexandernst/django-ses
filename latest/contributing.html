@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a></li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="management-commands.html">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -305,6 +319,9 @@
         <article role="main" id="furo-main-content">
           <section id="contributing">
 <h1>Contributing<a class="headerlink" href="#contributing" title="Link to this heading">¶</a></h1>
+<p>This project is maintained, but not actively used by the maintainer. Interested
+in helping maintain this project? Reach out via GitHub Issues if you’re actively
+using <code class="docutils literal notranslate"><span class="pre">django-ses</span></code> and would be interested in contributing to it.</p>
 <p>If you’d like to fix a bug, add a feature, etc</p>
 <ol class="arabic simple">
 <li><dl class="simple">
@@ -365,17 +382,28 @@ The hooks are configured in the <code class="docutils literal notranslate"><span
 </section>
 <section id="building-the-documentation">
 <h2>Building the documentation<a class="headerlink" href="#building-the-documentation" title="Link to this heading">¶</a></h2>
-<p>The documentation is built with <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a> and published to GitHub Pages when a
-release tag is pushed. Each release gets its own folder (such as <code class="docutils literal notranslate"><span class="pre">/4.12.0/</span></code>),
-<code class="docutils literal notranslate"><span class="pre">/latest/</span></code> holds the highest version, and the sidebar lets readers switch
-between versions. The published site lives in the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch, which
-the <em>Documentation</em> workflow updates; don’t edit it by hand. To build the
-documentation locally:</p>
+<p>The documentation is built with <a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a>. To build it locally:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">docs</span><span class="o">/</span><span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
 <span class="n">sphinx</span><span class="o">-</span><span class="n">build</span> <span class="o">-</span><span class="n">W</span> <span class="o">-</span><span class="n">b</span> <span class="n">html</span> <span class="n">docs</span> <span class="n">docs</span><span class="o">/</span><span class="n">_build</span><span class="o">/</span><span class="n">html</span>
 </pre></div>
 </div>
 <p>Then open <code class="docutils literal notranslate"><span class="pre">docs/_build/html/index.html</span></code> in your browser.</p>
+</section>
+<section id="publishing-the-documentation">
+<h2>Publishing the documentation<a class="headerlink" href="#publishing-the-documentation" title="Link to this heading">¶</a></h2>
+<p>The <em>Documentation</em> workflow publishes the documentation to GitHub Pages
+when a release tag such as <code class="docutils literal notranslate"><span class="pre">v4.12.0</span></code> is pushed. Each release gets its own
+folder (such as <code class="docutils literal notranslate"><span class="pre">/4.12.0/</span></code>), <code class="docutils literal notranslate"><span class="pre">/latest/</span></code> holds the highest version, and the
+sidebar lets readers switch between versions. The published site lives in the
+<code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch, which the workflow updates; don’t edit it by hand.</p>
+<p>GitHub Pages needs to be set up once, after the first release tag has run the
+workflow and created the <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch: in the repository’s
+<em>Settings → Pages</em>, set <em>Source</em> to <em>Deploy from a branch</em> and pick the
+<code class="docutils literal notranslate"><span class="pre">gh-pages</span></code> branch and the <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">(root)</span></code> folder. Until then,
+<a class="reference external" href="https://django-ses.github.io/django-ses/">https://django-ses.github.io/django-ses/</a> returns 404.</p>
+<p>To publish a version again, run the <em>Documentation</em> workflow by hand from
+the <em>Actions</em> tab: pick the version’s tag and enter the version, such as
+<code class="docutils literal notranslate"><span class="pre">4.12.0</span></code>.</p>
 </section>
 <section id="creating-a-release">
 <h2>Creating a Release<a class="headerlink" href="#creating-a-release" title="Link to this heading">¶</a></h2>
@@ -439,6 +467,7 @@ documentation locally:</p>
 <li><a class="reference internal" href="#git-hooks-via-pre-commit">Git hooks (via pre-commit)</a></li>
 <li><a class="reference internal" href="#running-tests">Running Tests</a></li>
 <li><a class="reference internal" href="#building-the-documentation">Building the documentation</a></li>
+<li><a class="reference internal" href="#publishing-the-documentation">Publishing the documentation</a></li>
 <li><a class="reference internal" href="#creating-a-release">Creating a Release</a></li>
 </ul>
 </li>

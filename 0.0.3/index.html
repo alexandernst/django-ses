@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Getting going" href="installation.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Overview" href="overview.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>django-ses 4.11.0</title>
@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a></li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="management-commands.html">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -305,87 +319,51 @@
         <article role="main" id="furo-main-content">
           <section id="django-ses">
 <h1>Django-SES<a class="headerlink" href="#django-ses" title="Link to this heading">¶</a></h1>
-<dl class="field-list simple">
-<dt class="field-odd">Info<span class="colon">:</span></dt>
-<dd class="field-odd"><p>A Django email backend for Amazon’s Simple Email Service</p>
-</dd>
-<dt class="field-even">Author<span class="colon">:</span></dt>
-<dd class="field-even"><p>Harry Marr (<a class="reference external" href="http://github.com/hmarr">http://github.com/hmarr</a>, <a class="reference external" href="http://twitter.com/harrymarr">http://twitter.com/harrymarr</a>)</p>
-</dd>
-<dt class="field-odd">Collaborators<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Paul Craciunoiu (<a class="reference external" href="http://github.com/pcraciunoiu">http://github.com/pcraciunoiu</a>, <a class="reference external" href="http://twitter.com/embrangler">http://twitter.com/embrangler</a>)</p>
-</dd>
-</dl>
-<section id="a-bird-s-eye-view">
-<h2>A bird’s eye view<a class="headerlink" href="#a-bird-s-eye-view" title="Link to this heading">¶</a></h2>
 <p>Django-SES is a drop-in mail backend for <a class="reference external" href="http://djangoproject.com">Django</a>. Instead of sending emails
 through a traditional SMTP mail server, Django-SES routes email through
 Amazon Web Services’ excellent Simple Email Service (<a class="reference external" href="http://aws.amazon.com/ses/">SES</a>).</p>
-<p>Django-SES can also receive emails using <a class="reference external" href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email.html">SES Email receiving</a></p>
-</section>
-<section id="please-contribute">
-<h2>Please Contribute!<a class="headerlink" href="#please-contribute" title="Link to this heading">¶</a></h2>
-<p>This project is maintained, but not actively used by the maintainer. Interested
-in helping maintain this project? Reach out via GitHub Issues if you’re actively
-using <code class="docutils literal notranslate"><span class="pre">django-ses</span></code> and would be interested in contributing to it.</p>
-</section>
-<section id="changelog">
-<h2>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h2>
-<p>For details about each release, see the GitHub releases page: <a class="reference external" href="https://github.com/django-ses/django-ses/releases">https://github.com/django-ses/django-ses/releases</a> or the <a class="reference internal" href="changelog.html"><span class="doc">Change Log</span></a>.</p>
-</section>
-<section id="using-django-directly">
-<h2>Using Django directly<a class="headerlink" href="#using-django-directly" title="Link to this heading">¶</a></h2>
-<p>Amazon SES allows you to also setup usernames and passwords. If you do configure
-things that way, you do not need this package. The Django default email backend
-is capable of authenticating with Amazon SES and correctly sending email.</p>
-<p>Using django-ses gives you additional features like deliverability reports that
-can be hard and/or cumbersome to obtain when using the SMTP interface.</p>
-</section>
-<section id="why-ses-instead-of-smtp">
-<h2>Why SES instead of SMTP?<a class="headerlink" href="#why-ses-instead-of-smtp" title="Link to this heading">¶</a></h2>
-<p>Configuring, maintaining, and dealing with some complicated edge cases can be
-time-consuming. Sending emails with Django-SES might be attractive to you if:</p>
-<ul class="simple">
-<li><p>You don’t want to maintain mail servers.</p></li>
-<li><p>You are already deployed on EC2 (In-bound traffic to SES is free from EC2
-instances).</p></li>
-<li><p>You need to send a high volume of email.</p></li>
-<li><p>You don’t want to have to worry about PTR records, Reverse DNS, email
-whitelist/blacklist services.</p></li>
-<li><p>You want to improve delivery rate and inbox cosmetics by DKIM signing
-your messages using SES’s Easy DKIM feature.</p></li>
-<li><p>Django-SES is a truly drop-in replacement for the default mail backend.
-Your code should require no changes.</p></li>
-</ul>
-</section>
-<section id="why-ses-instead-of-imap-pop">
-<h2>Why SES instead of IMAP/POP?<a class="headerlink" href="#why-ses-instead-of-imap-pop" title="Link to this heading">¶</a></h2>
-<p>Configuring, maintaining, and dealing with some complicated edge cases can be
-time-consuming. Receiving emails with Django-SES might be attractive to you if:</p>
-<ul class="simple">
-<li><p>You don’t want to maintain mail servers.</p></li>
-<li><p>You want programmatic access to received emails.</p></li>
-<li><p>You want to react to received emails as soon as they are received.</p></li>
-</ul>
+<p>Django-SES can also receive emails using <a class="reference external" href="https://docs.aws.amazon.com/ses/latest/dg/receiving-email.html">SES Email receiving</a>, and turn SES
+bounces, complaints and other events into Django signals.</p>
+<section id="quick-start">
+<h2>Quick start<a class="headerlink" href="#quick-start" title="Link to this heading">¶</a></h2>
+<p>Install django-ses:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="n">django</span><span class="o">-</span><span class="n">ses</span>
+</pre></div>
+</div>
+<p>Add the following to your settings.py:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">EMAIL_BACKEND</span> <span class="o">=</span> <span class="s1">'django_ses.SESBackend'</span>
+
+<span class="c1"># These are optional if you are using AWS IAM Roles https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html</span>
+<span class="n">AWS_ACCESS_KEY_ID</span> <span class="o">=</span> <span class="s1">'YOUR-ACCESS-KEY-ID'</span>
+<span class="n">AWS_SECRET_ACCESS_KEY</span> <span class="o">=</span> <span class="s1">'YOUR-SECRET-ACCESS-KEY'</span>
+<span class="c1"># Additionally, if you are not using the default AWS region of us-east-1,</span>
+<span class="c1"># you need to specify a region, like so:</span>
+<span class="n">AWS_SES_REGION_NAME</span> <span class="o">=</span> <span class="s1">'us-west-2'</span>
+<span class="n">AWS_SES_REGION_ENDPOINT</span> <span class="o">=</span> <span class="s1">'email.us-west-2.amazonaws.com'</span>
+</pre></div>
+</div>
+<p>Now, when you use <code class="docutils literal notranslate"><span class="pre">django.core.mail.send_mail</span></code>, Simple Email Service will
+send the messages by default.</p>
+<p>See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> for the other options.</p>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#using-django-directly">Using Django directly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-ses-instead-of-smtp">Why SES instead of SMTP?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#why-ses-instead-of-imap-pop">Why SES instead of IMAP/POP?</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#knowing-when-an-email-was-sent">Knowing when an email was sent</a></li>
 <li class="toctree-l2"><a class="reference internal" href="installation.html#requirements">Requirements</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="events.html#on-aws">On AWS</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#bounces">Bounces</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#complaint">Complaint</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#message-sent">Message sent</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#send">Send</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#delivery">Delivery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#open">Open</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#click">Click</a></li>
-<li class="toctree-l2"><a class="reference internal" href="events.html#testing-signals">Testing Signals</a></li>
 </ul>
-</li>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a><ul>
@@ -403,6 +381,41 @@ time-consuming. Receiving emails with Django-SES might be attractive to you if:<
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="events.html">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="events.html#on-aws">On AWS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#bounces">Bounces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#complaint">Complaint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#send">Send</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#delivery">Delivery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#open">Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#click">Click</a></li>
+<li class="toctree-l2"><a class="reference internal" href="events.html#testing-signals">Testing Signals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="blacklist.html#set-up">Set up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blacklist.html#adding-addresses-automatically">Adding addresses automatically</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blacklist.html#filtering-recipients">Filtering recipients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="blacklist.html#managing-the-blacklist-by-hand">Managing the blacklist by hand</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="receiving.html#before-you-start">Before you start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="receiving.html#setting-up-ses">Setting up SES</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="stats.html#override-the-dashboard-view">Override the dashboard view</a></li>
 <li class="toctree-l2"><a class="reference internal" href="stats.html#link-the-dashboard-from-the-admin">Link the dashboard from the admin</a></li>
@@ -415,9 +428,6 @@ time-consuming. Receiving emails with Django-SES might be attractive to you if:<
 <li class="toctree-l2"><a class="reference internal" href="management-commands.html#managing-the-blacklist">Managing the blacklist</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -434,6 +444,7 @@ time-consuming. Receiving emails with Django-SES might be attractive to you if:<
 <li class="toctree-l2"><a class="reference internal" href="contributing.html#git-hooks-via-pre-commit">Git hooks (via pre-commit)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contributing.html#running-tests">Running Tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contributing.html#building-the-documentation">Building the documentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#publishing-the-documentation">Publishing the documentation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="contributing.html#creating-a-release">Creating a Release</a></li>
 </ul>
 </li>
@@ -447,12 +458,12 @@ time-consuming. Receiving emails with Django-SES might be attractive to you if:<
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="installation.html">
+          <a class="next-page" href="overview.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Getting going</div>
+                <div class="title">Overview</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -488,12 +499,7 @@ time-consuming. Receiving emails with Django-SES might be attractive to you if:<
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Django-SES</a><ul>
-<li><a class="reference internal" href="#a-bird-s-eye-view">A bird’s eye view</a></li>
-<li><a class="reference internal" href="#please-contribute">Please Contribute!</a></li>
-<li><a class="reference internal" href="#changelog">Changelog</a></li>
-<li><a class="reference internal" href="#using-django-directly">Using Django directly</a></li>
-<li><a class="reference internal" href="#why-ses-instead-of-smtp">Why SES instead of SMTP?</a></li>
-<li><a class="reference internal" href="#why-ses-instead-of-imap-pop">Why SES instead of IMAP/POP?</a><ul>
+<li><a class="reference internal" href="#quick-start">Quick start</a><ul>
 </ul>
 </li>
 </ul>

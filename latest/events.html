@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="SES Event Monitoring with Configuration Sets" href="configuration-sets.html"><link rel="prev" title="Getting going" href="installation.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Blacklist" href="blacklist.html"><link rel="prev" title="Django Built-in Error Emails" href="error-emails.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Monitoring email status using Amazon Simple Notification Service (Amazon SNS) - django-ses 4.11.0</title>
@@ -197,6 +197,9 @@
     margin: 0 var(--sidebar-item-spacing-horizontal) var(--sidebar-item-spacing-vertical);
     font-size: var(--sidebar-item-font-size);
   }
+  .sidebar-versions[hidden] {
+    display: none;
+  }
   .sidebar-versions select {
     flex: 1;
     padding: 0.2rem 0.4rem;
@@ -242,20 +245,31 @@
   <input type="hidden" name="area" value="default">
 </form>
 <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
-  <p class="caption" role="heading"><span class="caption-text">User guide</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Getting going</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Sending</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="configuration-sets.html">SES Event Monitoring with Configuration Sets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tenants.html">SES Tenant Management</a></li>
 <li class="toctree-l1"><a class="reference internal" href="global-endpoint.html">SES Global Endpoint (Multi-Region Endpoint)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dkim.html">DKIM</a></li>
 <li class="toctree-l1"><a class="reference internal" href="identity-owners.html">Identity Owners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Events &amp; receiving</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Monitoring email status using Amazon Simple Notification Service (Amazon SNS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="blacklist.html">Blacklist</a></li>
+<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Admin &amp; stats</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="stats.html">SES Sending Stats</a></li>
 <li class="toctree-l1"><a class="reference internal" href="management-commands.html">Django SES Management Commands</a></li>
-<li class="toctree-l1"><a class="reference internal" href="error-emails.html">Django Built-in Error Emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="receiving.html">Receiving emails</a></li>
-<li class="toctree-l1"><a class="reference internal" href="proxy.html">Proxy</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -329,12 +343,12 @@ AWS account can POST a signed notification from their own topic to your webhook.
 <h2>On AWS<a class="headerlink" href="#on-aws" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Add an SNS topic.</p></li>
-</ol>
-<p>2. In SES setup an SNS destination in “Configuration Sets”. Use this
+<li><p>In SES setup an SNS destination in “Configuration Sets”. Use this
 configuration set by setting <code class="docutils literal notranslate"><span class="pre">AWS_SES_CONFIGURATION_SET</span></code>. Set the topic
-to what you created in 1.</p>
-<p>3. Add an https subscriber to the topic. (e.g., <a class="reference external" href="https://www.yourdomain.com/ses/event-webhook/">https://www.yourdomain.com/ses/event-webhook/</a>)
-Do not check “Enable raw message delivery”.</p>
+to what you created in 1.</p></li>
+<li><p>Add an https subscriber to the topic. (e.g., <a class="reference external" href="https://www.yourdomain.com/ses/event-webhook/">https://www.yourdomain.com/ses/event-webhook/</a>)
+Do not check “Enable raw message delivery”.</p></li>
+</ol>
 </section>
 <section id="bounces">
 <h2>Bounces<a class="headerlink" href="#bounces" title="Link to this heading">¶</a></h2>
@@ -356,7 +370,7 @@ Do not check “Enable raw message delivery”.</p>
 <p>The most common use case for permanent bounces (<code class="docutils literal notranslate"><span class="pre">bounceType</span></code> <code class="docutils literal notranslate"><span class="pre">Permanent</span></code>) is to add the
 email(s) that caused the bounce to a blacklist in order to avoid sending more
 emails and triggering more bounces. <code class="docutils literal notranslate"><span class="pre">django-ses</span></code> provides a built-in blacklist
-that does this. Check <code class="docutils literal notranslate"><span class="pre">AWS_SES_ADD_BOUNCE_TO_BLACKLIST</span></code> and <code class="docutils literal notranslate"><span class="pre">AWS_SES_USE_BLACKLIST</span></code>.</p>
+that does this. See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </section>
 <section id="complaint">
 <h2>Complaint<a class="headerlink" href="#complaint" title="Link to this heading">¶</a></h2>
@@ -373,27 +387,13 @@ that does this. Check <code class="docutils literal notranslate"><span class="pr
 <p>The most common use case for complaints is to add the email(s) that caused the
 complaint to a blacklist in order to avoid sending more emails and triggering
 more complaints. <code class="docutils literal notranslate"><span class="pre">django-ses</span></code> provides a built-in blacklist that does this.
-Check <code class="docutils literal notranslate"><span class="pre">AWS_SES_ADD_COMPLAINT_TO_BLACKLIST</span></code> and <code class="docutils literal notranslate"><span class="pre">AWS_SES_USE_BLACKLIST</span></code>.</p>
-</section>
-<section id="message-sent">
-<h2>Message sent<a class="headerlink" href="#message-sent" title="Link to this heading">¶</a></h2>
-<p>Use this event to know when an email was sent. Keep in mind that the
-<code class="docutils literal notranslate"><span class="pre">extra_headers</span></code> field of the message will contain the <code class="docutils literal notranslate"><span class="pre">message_id</span></code> that AWS
-SES assigned to the email, which means you could use this event to store emails
-and cross-reference them later if/when you receive a bounce/complaint. For
-example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django_ses.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">message_sent</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">receiver</span>
-
-
-<span class="nd">@receiver</span><span class="p">(</span><span class="n">message_sent</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">sent_handler</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span>  <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-    <span class="o">...</span>
-</pre></div>
-</div>
+See <a class="reference internal" href="blacklist.html"><span class="doc">Blacklist</span></a>.</p>
 </section>
 <section id="send">
 <h2>Send<a class="headerlink" href="#send" title="Link to this heading">¶</a></h2>
+<p>This is the SES Send event, delivered through SNS. To know when django-ses
+hands a message to SES, without SNS, use the <code class="docutils literal notranslate"><span class="pre">message_sent</span></code> signal (see
+<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
 <p>Using signal ‘send_received’ for manager send email. For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django_ses.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">send_received</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.dispatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">receiver</span>
@@ -455,23 +455,23 @@ example:</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="configuration-sets.html">
+          <a class="next-page" href="blacklist.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">SES Event Monitoring with Configuration Sets</div>
+                <div class="title">Blacklist</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="installation.html">
+          <a class="prev-page" href="error-emails.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Getting going</div>
+                <div class="title">Django Built-in Error Emails</div>
                 
               </div>
             </a>
@@ -509,7 +509,6 @@ example:</p>
 <li><a class="reference internal" href="#on-aws">On AWS</a></li>
 <li><a class="reference internal" href="#bounces">Bounces</a></li>
 <li><a class="reference internal" href="#complaint">Complaint</a></li>
-<li><a class="reference internal" href="#message-sent">Message sent</a></li>
 <li><a class="reference internal" href="#send">Send</a></li>
 <li><a class="reference internal" href="#delivery">Delivery</a></li>
 <li><a class="reference internal" href="#open">Open</a></li>
